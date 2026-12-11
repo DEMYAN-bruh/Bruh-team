@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enregistrer une série — Bruh-team</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    select, input, button { width: 100%; padding: .65rem; margin-top: .35rem; box-sizing: border-box; }
+    button { margin-top: 1.25rem; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1.5rem; }
+    th, td { border: 1px solid #ccc; padding: .5rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Enregistrer une série</h1>
+    <form id="serie-form">
+      <label for="exercice">Exercice</label>
+      <select id="exercice" name="exercice" required>
+        <option value="">Choisir un exercice</option>
+        <option>Développé couché</option>
+        <option>Squat</option>
+        <option>Tractions</option>
+      </select>
+
+      <label for="charge">Charge (kg)</label>
+      <input id="charge" name="charge" type="number" min="0" step="0.5" required>
+
+      <label for="repetitions">Répétitions</label>
+      <input id="repetitions" name="repetitions" type="number" min="1" step="1" required>
+
+      <button type="submit">Enregistrer la série</button>
+    </form>
+    <table>
+      <caption>Récapitulatif de la séance</caption>
+      <thead><tr><th>Exercice</th><th>Charge</th><th>Répétitions</th></tr></thead>
+      <tbody id="recapitulatif"></tbody>
+    </table>
+  </main>
+  <script>
+    document.querySelector("#serie-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const charge = Number(form.charge.value);
+      const repetitions = Number(form.repetitions.value);
+      if (!form.exercice.value || !Number.isFinite(charge) || charge < 0 ||
+          !Number.isInteger(repetitions) || repetitions < 1) {
+        form.reportValidity();
+        return;
+      }
+      const row = document.querySelector("#recapitulatif").insertRow();
+      row.insertCell().textContent = form.exercice.value;
+      row.insertCell().textContent = `${charge} kg`;
+      row.insertCell().textContent = repetitions;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
