@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajouter un exercice — Bruh-team</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    select, input, button { width: 100%; padding: .65rem; margin-top: .35rem; box-sizing: border-box; }
+    button { margin-top: 1.25rem; cursor: pointer; }
+    li { margin: .5rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Ajouter un exercice à la séance</h1>
+    <form id="exercice-form">
+      <label for="exercice">Exercice</label>
+      <select id="exercice" name="exercice" required>
+        <option value="">Choisir un exercice</option>
+        <option>Développé couché</option>
+        <option>Squat</option>
+        <option>Tractions</option>
+        <option>Rowing</option>
+      </select>
+
+      <label for="series">Nombre de séries</label>
+      <input id="series" name="series" type="number" min="1" step="1" required>
+
+      <label for="repetitions">Répétitions par série</label>
+      <input id="repetitions" name="repetitions" type="number" min="1" step="1" required>
+
+      <button type="submit">Ajouter à la séance</button>
+    </form>
+    <h2>Exercices de la séance</h2>
+    <ul id="liste-exercices"></ul>
+  </main>
+  <script>
+    document.querySelector("#exercice-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const series = Number(form.series.value);
+      const repetitions = Number(form.repetitions.value);
+      if (!form.exercice.value || !Number.isInteger(series) || series < 1 ||
+          !Number.isInteger(repetitions) || repetitions < 1) {
+        form.reportValidity();
+        return;
+      }
+      const item = document.createElement("li");
+      item.textContent = `${form.exercice.value} — ${series} série(s) × ${repetitions} répétition(s)`;
+      document.querySelector("#liste-exercices").append(item);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
