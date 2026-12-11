@@ -2,59 +2,57 @@
 
 ## Présentation
 
-Bruh-team est un projet étudiant de développement d'une application locale de suivi sportif. Elle doit permettre de créer des programmes d'entraînement, d'enregistrer ses séances et de suivre sa progression.
+Bruh-team est un projet étudiant de développement d'une application locale de suivi sportif. Elle permet de créer des programmes d'entraînement, d'ajouter des exercices et d'enregistrer les performances.
 
-Le projet est réalisé en équipe avec la méthodologie Agile Scrum. Le sprint actuel porte sur la gestion des programmes.
+Le projet est réalisé avec la méthodologie Agile Scrum et le workflow GitHub par Pull Requests.
 
-## Objectif
+## Sprint Goal
 
-Développer une application utilisable en local pour gérer ses entraînements et retrouver facilement ses données sportives.
+> Avoir une application utilisable en local permettant de créer un programme de musculation, d'y ajouter des exercices et d'enregistrer les séries, répétitions et charges réalisées.
+
+## Stories sélectionnées pour le Sprint
+
+- [BT-1 — Créer un programme de musculation](https://efrei-team-ojo8c608.atlassian.net/browse/BT-1)
+- [BT-2 — Ajouter des exercices à une séance](https://efrei-team-ojo8c608.atlassian.net/browse/BT-2)
+- [BT-5 — Enregistrer les séries, répétitions et charges](https://efrei-team-ojo8c608.atlassian.net/browse/BT-5)
 
 ## État du projet
 
-Le projet est actuellement en phase de conception. Les fonctionnalités prévues ne sont pas encore développées et aucune version installable n'est disponible.
+Les trois contributions du Sprint sont préparées dans des branches dédiées et proposées par Pull Request. Elles doivent être relues et validées avant fusion dans `main`.
 
-## Fonctionnalités prévues
+## Contributions GitHub
 
-- Créer des programmes d'entraînement
-- Consulter et rechercher des programmes
-- Enregistrer ses séances
-- Consulter son historique
-- Gérer ses données sportives
+| Ticket | Branche | Pull Request | Fichier |
+|---|---|---|---|
+| BT-1 | `feature/BT-1-create-programme` | [PR #2](https://github.com/DEMYAN-bruh/Bruh-team/pull/2) | `app/programmes.html` |
+| BT-2 | `feature/BT-2-add-exercises` | [PR #4](https://github.com/DEMYAN-bruh/Bruh-team/pull/4) | `app/exercices.html` |
+| BT-5 | `feature/BT-5-record-series` | [PR #3](https://github.com/DEMYAN-bruh/Bruh-team/pull/3) | `app/seance.html` |
 
 ## Outils utilisés
 
 | Outil | Utilisation |
 |---|---|
-| Jira | Gestion du backlog et des sprints |
-| Confluence | Documentation du projet |
-| GitHub | Gestion du code et des fichiers |
+| Jira | Gestion du backlog, des Stories et du Sprint |
+| GitHub | Gestion du code, des branches et des Pull Requests |
+| GitHub Projects | Suivi Kanban complémentaire |
 | PlantUML | Création des diagrammes UML |
 
-## Documentation
-
-- Confluence : [https://efrei-team-ojo8c608.atlassian.net/jira/software/projects/BT/boards/2/backlog?epics=visible]
-- Backlog Jira : [https://efrei-team-ojo8c608.atlassian.net/wiki/spaces/BRU/pages/edit-v2/14057581]
-
-### Diagrammes UML
-
-Les diagrammes du projet sont disponibles dans le dossier dédié :
-
-- Cas d'utilisation
-- Diagramme de classes
-- Diagramme de séquence — Création d'un programme
-
-Les fichiers sources des diagrammes sont également disponibles pour modification.
-
-## Contribution
-
-- Créer une branche depuis `main` au format `feature/BT-<numéro>-description`.
-- Associer les commits au ticket Jira correspondant (ex. `BT-1 : formulaire de création`).
-- Ouvrir une Pull Request avant de fusionner dans `main`.
-- Faire relire chaque Pull Request par un autre membre de l'équipe.
-- Mettre à jour la documentation si les fonctionnalités ou les besoins évoluent.
-- Ne considérer une fonctionnalité comme terminée qu'après sa validation.
+- [Backlog Jira](https://efrei-team-ojo8c608.atlassian.net/jira/software/projects/BT/boards/2/backlog?epics=visible)
+- [Dépôt GitHub](https://github.com/DEMYAN-bruh/Bruh-team)
 
 ## Équipe
 
-Bruh-team — Projet réalisé dans le cadre d'un travail collaboratif utilisant Agile Scrum.
+- Demyan — `DEMYAN-bruh`, responsable du dépôt et auteur des contributions préparées.
+- Augustin — `augustinghh`, invité comme collaborateur et reviewer.
+- WeakWeaky — `WeakWeaky`, invité comme collaborateur et reviewer.
+
+Les invitations GitHub sont en attente d'acceptation. Aucune contribution n'est attribuée à Augustin ou WeakWeaky tant qu'elle n'a pas réellement été réalisée par leurs comptes.
+
+## Règles de contribution
+
+- Ne pas pousser directement sur `main`.
+- Créer une branche au format `feature/BT-<numéro>-description`.
+- Associer les commits au ticket Jira correspondant.
+- Ouvrir une Pull Request avant toute fusion.
+- Faire relire chaque Pull Request par un autre membre de l'équipe.
+- Vérifier les critères d'acceptation avant de déclarer une Story terminée.
