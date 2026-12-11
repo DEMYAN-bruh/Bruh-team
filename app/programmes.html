@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Créer un programme — Bruh-team</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, button { width: 100%; padding: .65rem; margin-top: .35rem; box-sizing: border-box; }
+    button { margin-top: 1.25rem; cursor: pointer; }
+    #confirmation { color: #176b3a; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Créer un programme de musculation</h1>
+    <form id="programme-form">
+      <label for="nom">Nom du programme</label>
+      <input id="nom" name="nom" minlength="3" required placeholder="Ex. Force haut du corps">
+
+      <label for="seances">Séances par semaine</label>
+      <input id="seances" name="seances" type="number" min="1" max="7" step="1" required>
+
+      <button type="submit">Enregistrer le programme</button>
+    </form>
+    <p id="confirmation" role="status" aria-live="polite"></p>
+  </main>
+  <script>
+    document.querySelector("#programme-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const nom = form.nom.value.trim();
+      const seances = Number(form.seances.value);
+      if (nom.length < 3 || !Number.isInteger(seances) || seances < 1 || seances > 7) {
+        form.reportValidity();
+        return;
+      }
+      document.querySelector("#confirmation").textContent =
+        `Le programme « ${nom} » a été enregistré pour ${seances} séance(s) par semaine.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
